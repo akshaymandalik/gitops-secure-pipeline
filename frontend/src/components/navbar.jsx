@@ -24,7 +24,7 @@ function AppNavbar() {
             to="/"
             className="display-1"
             style={{
-              fontFamily: "'Brush Script MT', 'Comic Sans MS', cursive",
+              fontFamily: "'Brush Script MT', 'Comic Sans MS'",
             }}
           >
             yourfirstchoice
