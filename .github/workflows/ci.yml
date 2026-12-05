@@ -59,7 +59,7 @@ jobs:
         run: docker push ${{ secrets.DOCKERHUB_USERNAME }}/yfc-frontend:${{ github.sha }}
 
       - name: Checkout manifests repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: akshaymandalik/gitops-secure-pipeline-manifests
           token: ${{ secrets.MANIFESTS_TOKEN }}
