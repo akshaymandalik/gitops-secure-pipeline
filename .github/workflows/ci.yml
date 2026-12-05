@@ -63,6 +63,7 @@ jobs:
         with:
           repository: akshaymandalik/gitops-secure-pipeline-manifests
           token: ${{ secrets.MANIFESTS_TOKEN }}
+          ref: main
           path: manifests
 
       - name: Update image tags
@@ -76,7 +77,13 @@ jobs:
           cd manifests
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add .
-          git diff --cached --quiet || git commit -m "Deploy ${{ github.sha }}"
-          git pull --rebase origin main
-          git push
+
+          git add 10-backend.yaml 20-frontend.yaml
+
+          if git diff --cached --quiet; then
+            echo "No manifest changes detected"
+            exit 0
+          fi
+
+          git commit -m "Deploy ${GITHUB_SHA}"
+          git push origin HEAD:main
