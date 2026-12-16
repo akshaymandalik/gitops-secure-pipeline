@@ -23,9 +23,9 @@ function AppNavbar() {
             as={Link}
             to="/"
             className="display-1"
-            style={{
-              fontFamily: "'Brush Script MT', 'Comic Sans MS'",
-            }}
+            // style={{
+            //   fontFamily: "'Brush Script MT', 'Comic Sans MS'",
+            // }}
           >
             yourfirstchoice
           </Navbar.Brand>
