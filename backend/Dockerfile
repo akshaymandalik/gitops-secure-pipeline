@@ -5,7 +5,8 @@ RUN apk upgrade --no-cache
 
 WORKDIR /app
 COPY package*.json /app/
-RUN npm ci --omit=dev
+#RUN npm ci --omit=dev
+RUN npm ci --omit=dev --foreground-scripts --verbose
 COPY . /app/
 
 # npm is only needed to install; remove it from the runtime image
