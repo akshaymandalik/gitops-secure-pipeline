@@ -13,6 +13,7 @@ dotenv.config({
 });
 
 const PORT = process.env.PORT || 5001;
+const Lambda_url = process.env.LAMBDA_URI;
 const app = express();
 
 const corsOptions = {
@@ -30,16 +31,12 @@ app.use(express.json());
 app.use("/api/auth", authRoutes);
 
 app.get("/api/health", (req, res) => {
-  res.json({ mes: "Server is up and Running" });
+  res.json({ message: "Server is up and Running" });
 });
 
 app.get("/api/hello", async (req, res) => {
   try {
-    // Replace with your actual AWS API Gateway or Lambda Function URL
-    const lambdaUrl =
-      "https://6kw1cfc8fg.execute-api.ap-southeast-2.amazonaws.com/default/testFunction";
-
-    const response = await fetch(lambdaUrl);
+     const response = await fetch(Lambda_url);
 
     if (!response.ok) {
       throw new Error(`Lambda responded with status: ${response.status}`);
@@ -47,7 +44,6 @@ app.get("/api/hello", async (req, res) => {
 
     const data = await response.json();
 
-    // Forward the JSON response back to your frontend
     res.status(200).json(data);
   } catch (error) {
     console.error("Error calling Lambda:", error);
