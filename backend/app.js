@@ -33,6 +33,28 @@ app.get("/api/health", (req, res) => {
   res.json({ mes: "Server is up and Running" });
 });
 
+app.get("/api/hello", async (req, res) => {
+  try {
+    // Replace with your actual AWS API Gateway or Lambda Function URL
+    const lambdaUrl =
+      "https://6kw1cfc8fg.execute-api.ap-southeast-2.amazonaws.com/default/testFunction";
+
+    const response = await fetch(lambdaUrl);
+
+    if (!response.ok) {
+      throw new Error(`Lambda responded with status: ${response.status}`);
+    }
+
+    const data = await response.json();
+
+    // Forward the JSON response back to your frontend
+    res.status(200).json(data);
+  } catch (error) {
+    console.error("Error calling Lambda:", error);
+    res.status(500).json({ error: "Failed to fetch data from Lambda" });
+  }
+});
+
 app.use((err, req, res, next) => {
   res.status(err.status || 500).json({
     status: err.status || 500,
@@ -40,6 +62,7 @@ app.use((err, req, res, next) => {
     errors: err.errors || ["Something went wrong"],
   });
 });
+
 
 const server = app.listen(PORT, () => {
   console.log(`Server is Running on Port ${PORT}`);
